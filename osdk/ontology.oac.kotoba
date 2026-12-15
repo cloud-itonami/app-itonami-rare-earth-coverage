@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-rare-earth-coverage
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rareearthcoverage.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-rare-earth-coverage")
+  (:iri-base "https://itonami.cloud/ns/rare-earth-coverage#")
+
+  (class :rare-earth-coverage/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/didIdentifier :rare-earth-coverage/actorCount :rare-earth-coverage/flowCount :rare-earth-coverage/riskAssessmentAxis :rare-earth-coverage/lastMeasuredAt])
+    (:invariant "An actor manifest must declare a DID that resolves to a matching identity; a mismatch invalidates the manifest.")
+    (:meaning "governance"))
+
+  (class :rare-earth-coverage/DidResolutionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/claimedDid :rare-earth-coverage/resolvedDid :rare-earth-coverage/didMatch :rare-earth-coverage/httpStatus :rare-earth-coverage/resolvedAt])
+    (:invariant "All 7 gates across all 12 cells must pass for an actor to be considered fully covered.")
+    (:meaning "validation"))
+
+  (class :rare-earth-coverage/MurakumoGate
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/cellIndex :rare-earth-coverage/gateIndex :rare-earth-coverage/gatePass :rare-earth-coverage/gateDescription :rare-earth-coverage/lastEvaluatedAt])
+    (:invariant "If a successor manifest exists, it must explicitly reference the superseded actor's DID via :actor/supersedes.")
+    (:meaning "provenance"))
+
+  (class :rare-earth-coverage/PdsCollection
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/pdsEndpoint :rare-earth-coverage/collectionCount :rare-earth-coverage/recordCount :rare-earth-coverage/hasRecords :rare-earth-coverage/checkedAt])
+    (:invariant "A PDS that knows a DID but holds zero collections or records indicates incomplete data governance.")
+    (:meaning "observability"))
+
+  (class :rare-earth-coverage/SupersessionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/supersededDid :rare-earth-coverage/successorDid :rare-earth-coverage/hasSuccessor :rare-earth-coverage/searchedAt])
+    (:invariant "A pipeline is only executable when all declared dependencies (e.g., package.json) are present and resolvable.")
+    (:meaning "operational-readiness"))
+
+  (class :rare-earth-coverage/CoveragePipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/pipelineName :rare-earth-coverage/isExecutable :rare-earth-coverage/missingDependency :rare-earth-coverage/lastRunAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A pipeline definition for computing coverage metrics, including whether it is currently executable."))
+
+  (relation :rare-earth-coverage/actorManifestHasDidResolution
+    (:from :rare-earth-coverage/ActorManifest)
+    (:to :rare-earth-coverage/DidResolutionRecord)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/actorManifestHasMurakumoGates
+    (:from :rare-earth-coverage/ActorManifest)
+    (:to :rare-earth-coverage/MurakumoGate)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/actorManifestHasPdsCollections
+    (:from :rare-earth-coverage/ActorManifest)
+    (:to :rare-earth-coverage/PdsCollection)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/actorManifestHasSupersession
+    (:from :rare-earth-coverage/ActorManifest)
+    (:to :rare-earth-coverage/SupersessionRecord)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/actorManifestHasCoveragePipelines
+    (:from :rare-earth-coverage/ActorManifest)
+    (:to :rare-earth-coverage/CoveragePipeline)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (action :rare-earth-coverage/verify-did-resolution
+    (:target :rare-earth-coverage/DidResolutionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-resolve the claimed DID and update the resolution record with current status."))
+
+  (action :rare-earth-coverage/evaluate-murakumo-gate
+    (:target :rare-earth-coverage/MurakumoGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the gate evaluation logic and update pass/fail status."))
+
+  (action :rare-earth-coverage/check-pds-collection
+    (:target :rare-earth-coverage/PdsCollection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Query the PDS endpoint for collections and records associated with the actor's DID."))
+
+  (action :rare-earth-coverage/search-supersession
+    (:target :rare-earth-coverage/SupersessionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Search for manifests that declare :actor/supersedes pointing to this actor."))
+
+  (action :rare-earth-coverage/validate-coverage-pipeline
+    (:target :rare-earth-coverage/CoveragePipeline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Check whether the pipeline's dependencies are satisfied and it can execute."))
+
+)
