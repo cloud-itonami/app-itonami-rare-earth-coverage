@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-rare-earth-coverage-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiRareEarthCoverage",
+  "ontologySha256": "0009d36dfc5d3af3c52666c528fb6757a957e68f608d40c6762c7cbcc8aa6256",
+  "ontologyMetadataSha256": "a1e69a3f8c4087c6c591935111c0dc6f65902b72a5caca832b0247325511e4ab",
+  "sdkTreeSha256": "c3fb13c581dfff8c94a4e9c69ea4db4094be15791595b262db6d893c43483c5c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fcd6c2e0f4bf541d9d0b531b94d4d97233e706be31071e8f2abec266aad35d43"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b6f48cb765264762e9b98304d862b83681ae8a0ad84936e2a7026341cc361a4a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "445a73fac304d18ccdef19e77a6debbf7edcc05de68683f9469a6515cf23b841"
+    },
+    {
+      "path": "sdk/ontology/actions/checkPdsCollection.ts",
+      "sha256": "99a34d38a7237d33fca010dd167ec3fffb4f3ee4767ad5d367cd3ec2f9747819"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateMurakumoGate.ts",
+      "sha256": "0cb6fbb089575c1b4931607de9f9ac25c3177f4e2b15a83b92aa6a20d8178cf8"
+    },
+    {
+      "path": "sdk/ontology/actions/searchSupersession.ts",
+      "sha256": "7f1fd941cd00ae6a1c38682bb18d79b5f82cf6e83177dc0800a7c2b0707a7390"
+    },
+    {
+      "path": "sdk/ontology/actions/validateCoveragePipeline.ts",
+      "sha256": "c51e91090d7fcc941a8300784b11db33b2b2078b13cd5393e8edb8b5bbd88b58"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyDidResolution.ts",
+      "sha256": "599494095ff48d7228d5a1b1143335f1797b50eca7d8b32b41d70d734da35cc5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8c51fd25e13d8309a012a4d218bfdaa7906097ad1e4ecce64a8c40269c457f75"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "094db200029e6eb0d4f1cc50a66baeb52ae98bb5f7b53f9663a7fba972f3dcee"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorManifest.ts",
+      "sha256": "3178febb4f3ea7d06fdb01a5b84a5205e6eaf28e7ce7b7df2bd8ace1bd1b2b48"
+    },
+    {
+      "path": "sdk/ontology/objects/CoveragePipeline.ts",
+      "sha256": "895be5c7891d9cafd409e296b35e195cbc28c5d96c9c6b20117a3162cf66ba64"
+    },
+    {
+      "path": "sdk/ontology/objects/DidResolutionRecord.ts",
+      "sha256": "99be1b347f415a58f8ca8e4def28ec24c2ab531e9e8de46560a6736497a0b53e"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoGate.ts",
+      "sha256": "f6abd987d84e5afb0bf7bf4b327ee446e4cfbcf4d6b4aeaf89fcb651d61abda8"
+    },
+    {
+      "path": "sdk/ontology/objects/PdsCollection.ts",
+      "sha256": "8b46df023f973e1562eac27dd69d921c46fe6df6b1056fec3a017d6f46583a57"
+    },
+    {
+      "path": "sdk/ontology/objects/SupersessionRecord.ts",
+      "sha256": "9bb8fb4692c689c21fb6335c8336fb08a344a5cc3de7fb1a8aa7f4cd2f03bc7a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
