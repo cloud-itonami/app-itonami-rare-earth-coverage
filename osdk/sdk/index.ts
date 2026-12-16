@@ -14,7 +14,9 @@ export {
   ActorManifest,
   CoveragePipeline,
   DidResolutionRecord,
+  RepositoryAnchor,
   MurakumoGate,
+  SekaiShushuDomain,
   PdsCollection,
   SupersessionRecord,
 } from './ontology/objects.js';

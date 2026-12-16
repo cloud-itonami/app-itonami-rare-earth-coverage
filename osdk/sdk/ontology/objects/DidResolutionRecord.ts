@@ -17,14 +17,17 @@ import type {
 
 export namespace DidResolutionRecord {
   export type PropertyKeys =
-    | 'claimedDid'
+    | 'canonicalTargetId'
+    | 'contentMatches'
     | 'createdAt'
-    | 'didMatch'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'hasArecord'
     | 'httpStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resolvedAt'
     | 'resolvedDid'
     | 'updatedAt'
@@ -38,21 +41,21 @@ export namespace DidResolutionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimedDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimedDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentMatches'
+     */
+    readonly contentMatches: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DidMatch'
-     */
-    readonly didMatch: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +83,27 @@ export namespace DidResolutionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'HasArecord'
+     */
+    readonly hasArecord: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'HttpStatus'
      */
     readonly httpStatus: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DidResolutionRecord extends $ObjectTypeDefinition {
     strictProps: DidResolutionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DidResolutionRecord';
-    description: 'A record capturing the result of resolving a Decentralized Identifier, including whether the resolution matches the claimed identity.';
+    description: 'A record capturing the outcome of resolving a DID document, including HTTP status, content discrepancies, and A-record presence.';
     displayName: 'DID Resolution Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface DidResolutionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       actorManifest: $ObjectMetadata.Link<ActorManifest, false>;
@@ -161,21 +182,21 @@ export interface DidResolutionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimedDid'
+       *   display name: 'CanonicalTargetId'
        */
-      claimedDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentMatches'
+       */
+      contentMatches: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DidMatch'
-       */
-      didMatch: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +224,27 @@ export interface DidResolutionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HasArecord'
+       */
+      hasArecord: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'HttpStatus'
        */
       httpStatus: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
