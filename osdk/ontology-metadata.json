@@ -2,7 +2,7 @@
   "actionTypes": {
     "check-pds-collection": {
       "apiName": "check-pds-collection",
-      "description": "Query the PDS endpoint for collections and records associated with the actor's DID.",
+      "description": "Query the PDS endpoint for collections and records associated with the actor's DID, updating collectionCount, recordCount, and didAware status.",
       "displayName": "Check PDS Collection",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "checkedAt": {
           "dataType": {
             "type": "timestamp"
@@ -36,6 +45,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "didAware": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DidAware",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -118,12 +136,12 @@
             }
           }
         },
-        "hasRecords": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HasRecords",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -143,6 +161,15 @@
           "description": "",
           "displayName": "RecordCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "evaluate-murakumo-gate": {
       "apiName": "evaluate-murakumo-gate",
-      "description": "Run the gate evaluation logic and update pass/fail status.",
+      "description": "Run the Murakumo gate evaluation for a specific cell and gate index, updating isPassed and evaluationDigest.",
       "displayName": "Evaluate Murakumo Gate",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cellIndex": {
           "dataType": {
             "type": "integer"
@@ -214,6 +250,24 @@
           "required": true,
           "typeClasses": []
         },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "evaluationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EvaluationDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -241,15 +295,6 @@
             }
           }
         },
-        "gateDescription": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateDescription",
-          "required": false,
-          "typeClasses": []
-        },
         "gateIndex": {
           "dataType": {
             "type": "integer"
@@ -259,12 +304,12 @@
           "required": true,
           "typeClasses": []
         },
-        "gatePass": {
+        "gateName": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GatePass",
+          "displayName": "GateName",
           "required": true,
           "typeClasses": []
         },
@@ -303,12 +348,30 @@
             }
           }
         },
-        "lastEvaluatedAt": {
+        "isPassed": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "IsPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +399,7 @@
     },
     "search-supersession": {
       "apiName": "search-supersession",
-      "description": "Search for manifests that declare :actor/supersedes pointing to this actor.",
+      "description": "Search for manifests that declare :actor/supersedes pointing to this repository's actor DID, updating supersessionCount.",
       "displayName": "Search Supersession",
       "operations": [
         {
@@ -345,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,13 +506,22 @@
             }
           }
         },
-        "hasSuccessor": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HasSuccessor",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "searchedAt": {
@@ -452,21 +533,30 @@
           "required": false,
           "typeClasses": []
         },
-        "successorDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuccessorDid",
-          "required": true,
-          "typeClasses": []
-        },
         "supersededDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "SupersededDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "supersedingDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupersedingDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "supersessionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SupersessionCount",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +584,7 @@
     },
     "validate-coverage-pipeline": {
       "apiName": "validate-coverage-pipeline",
-      "description": "Check whether the pipeline's dependencies are satisfied and it can execute.",
+      "description": "Run the validation phase of a coverage pipeline, computing the validationDigest and updating executionMode and lastRunAt.",
       "displayName": "Validate Coverage Pipeline",
       "operations": [
         {
@@ -503,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,31 +691,22 @@
             }
           }
         },
-        "isExecutable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsExecutable",
-          "required": true,
-          "typeClasses": []
-        },
         "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastRunAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "missingDependency": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MissingDependency",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pipelineName": {
@@ -625,6 +715,24 @@
           },
           "description": "",
           "displayName": "PipelineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -652,7 +760,7 @@
     },
     "verify-did-resolution": {
       "apiName": "verify-did-resolution",
-      "description": "Re-resolve the claimed DID and update the resolution record with current status.",
+      "description": "Resolve the actor's DID document, compare content against the local repository copy, and check for A-record presence.",
       "displayName": "Verify DID Resolution",
       "operations": [
         {
@@ -661,12 +769,21 @@
         }
       ],
       "parameters": {
-        "claimedDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimedDid",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentMatches": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ContentMatches",
           "required": true,
           "typeClasses": []
         },
@@ -676,15 +793,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didMatch": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DidMatch",
           "required": true,
           "typeClasses": []
         },
@@ -768,12 +876,39 @@
             }
           }
         },
+        "hasArecord": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasArecord",
+          "required": false,
+          "typeClasses": []
+        },
         "httpStatus": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "HttpStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -820,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-rare-earth-coverage under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -947,35 +1074,46 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "murakumoGates",
-          "cardinality": "MANY",
-          "displayName": "murakumoGates",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-murakumo-gates.MurakumoGate",
-          "objectTypeApiName": "MurakumoGate",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "pdsCollections",
           "cardinality": "MANY",
           "displayName": "pdsCollections",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-pds-collections.PdsCollection",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-pds-collection.PdsCollection",
           "objectTypeApiName": "PdsCollection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatingPipeline",
+          "cardinality": "ONE",
+          "displayName": "validatingPipeline",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CoveragePipeline.coverage-pipeline-validates-actor-manifest.ActorManifest",
+          "objectTypeApiName": "CoveragePipeline",
           "status": "ACTIVE"
         },
         {
           "apiName": "supersessionRecords",
           "cardinality": "MANY",
           "displayName": "supersessionRecords",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-supersession.SupersessionRecord",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-supersession-record.SupersessionRecord",
           "objectTypeApiName": "SupersessionRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveragePipelines",
-          "cardinality": "MANY",
-          "displayName": "coveragePipelines",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-coverage-pipelines.CoveragePipeline",
-          "objectTypeApiName": "CoveragePipeline",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rare-earth-coverage-to-repository-anchor.ActorManifest",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rare-earth-coverage-to-canonical-parent.ActorManifest",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -983,7 +1121,7 @@
         "aliases": [],
         "apiName": "ActorManifest",
         "datasources": [],
-        "description": "A JSON-LD manifest describing an actor's identity, flows, and risk axes within the rare-earth value chain.",
+        "description": "A JSON-LD manifest declaring the identity, flows, and capabilities of a governance actor within the rare-earth coverage domain.",
         "displayName": "Actor Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -999,6 +1137,18 @@
             },
             "displayName": "ActorCount",
             "rid": "ri.ActorManifest.actorCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1089,6 +1239,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isExecutable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsExecutable",
+            "rid": "ri.ActorManifest.isExecutable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastMeasuredAt": {
             "dataType": {
               "type": "timestamp"
@@ -1101,12 +1263,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskAssessmentAxis": {
+          "manifestDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskAssessmentAxis",
-            "rid": "ri.ActorManifest.riskAssessmentAxis",
+            "displayName": "ManifestDigest",
+            "rid": "ri.ActorManifest.manifestDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1147,7 +1333,7 @@
     "CoveragePipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1156,11 +1342,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "actorManifest",
-          "cardinality": "ONE",
-          "displayName": "actorManifest",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-coverage-pipelines.CoveragePipeline",
+          "apiName": "gates",
+          "cardinality": "MANY",
+          "displayName": "gates",
+          "linkTypeRid": "ri.CoveragePipeline.murakumo-gate-belongs-to-pipeline.MurakumoGate",
+          "objectTypeApiName": "MurakumoGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatedManifests",
+          "cardinality": "MANY",
+          "displayName": "validatedManifests",
+          "linkTypeRid": "ri.CoveragePipeline.coverage-pipeline-validates-actor-manifest.ActorManifest",
           "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
@@ -1169,7 +1362,7 @@
         "aliases": [],
         "apiName": "CoveragePipeline",
         "datasources": [],
-        "description": "A pipeline definition for computing coverage metrics, including whether it is currently executable.",
+        "description": "A pipeline definition for validating and executing rare-earth coverage checks, including its execution mode and validation digest binding.",
         "displayName": "Coverage Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1179,6 +1372,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoveragePipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1239,18 +1444,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isExecutable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsExecutable",
-            "rid": "ri.CoveragePipeline.isExecutable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastRunAt": {
             "dataType": {
               "type": "timestamp"
@@ -1263,12 +1456,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "missingDependency": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissingDependency",
-            "rid": "ri.CoveragePipeline.missingDependency",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoveragePipeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1281,6 +1474,30 @@
             },
             "displayName": "PipelineName",
             "rid": "ri.CoveragePipeline.pipelineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoveragePipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.CoveragePipeline.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1321,7 +1538,7 @@
     "DidResolutionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1343,7 +1560,7 @@
         "aliases": [],
         "apiName": "DidResolutionRecord",
         "datasources": [],
-        "description": "A record capturing the result of resolving a Decentralized Identifier, including whether the resolution matches the claimed identity.",
+        "description": "A record capturing the outcome of resolving a DID document, including HTTP status, content discrepancies, and A-record presence.",
         "displayName": "DID Resolution Record",
         "icon": {
           "color": "#2D72D2",
@@ -1353,12 +1570,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "claimedDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimedDid",
-            "rid": "ri.DidResolutionRecord.claimedDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DidResolutionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentMatches": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ContentMatches",
+            "rid": "ri.DidResolutionRecord.contentMatches",
             "status": {
               "type": "active"
             },
@@ -1371,18 +1600,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DidResolutionRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "didMatch": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DidMatch",
-            "rid": "ri.DidResolutionRecord.didMatch",
             "status": {
               "type": "active"
             },
@@ -1437,12 +1654,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "hasArecord": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasArecord",
+            "rid": "ri.DidResolutionRecord.hasArecord",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "httpStatus": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "HttpStatus",
             "rid": "ri.DidResolutionRecord.httpStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DidResolutionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DidResolutionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1507,7 +1760,7 @@
     "MurakumoGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1516,12 +1769,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "actorManifest",
+          "apiName": "pipeline",
           "cardinality": "ONE",
-          "displayName": "actorManifest",
+          "displayName": "pipeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-murakumo-gates.MurakumoGate",
-          "objectTypeApiName": "ActorManifest",
+          "linkTypeRid": "ri.CoveragePipeline.murakumo-gate-belongs-to-pipeline.MurakumoGate",
+          "objectTypeApiName": "CoveragePipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1529,7 +1782,7 @@
         "aliases": [],
         "apiName": "MurakumoGate",
         "datasources": [],
-        "description": "A single gate within the Murakumo 12-cell × 7-gate coverage matrix used to assess actor compliance.",
+        "description": "A single gate within the Murakumo 12-cell × 7-gate evaluation matrix, representing one admission criterion for pipeline execution.",
         "displayName": "Murakumo Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1539,6 +1792,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cellIndex": {
             "dataType": {
               "type": "integer"
@@ -1587,24 +1852,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "evaluatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MurakumoGate.executionMode",
+            "displayName": "EvaluatedAt",
+            "rid": "ri.MurakumoGate.evaluatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateDescription": {
+          "evaluationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateDescription",
-            "rid": "ri.MurakumoGate.gateDescription",
+            "displayName": "EvaluationDigest",
+            "rid": "ri.MurakumoGate.evaluationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MurakumoGate.executionMode",
             "status": {
               "type": "active"
             },
@@ -1623,12 +1900,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gatePass": {
+          "gateName": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "GatePass",
-            "rid": "ri.MurakumoGate.gatePass",
+            "displayName": "GateName",
+            "rid": "ri.MurakumoGate.gateName",
             "status": {
               "type": "active"
             },
@@ -1647,12 +1924,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "isPassed": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.MurakumoGate.lastEvaluatedAt",
+            "displayName": "IsPassed",
+            "rid": "ri.MurakumoGate.isPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1693,7 +1994,7 @@
     "PdsCollection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1706,7 +2007,7 @@
           "cardinality": "ONE",
           "displayName": "actorManifest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-pds-collections.PdsCollection",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-pds-collection.PdsCollection",
           "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
@@ -1715,7 +2016,7 @@
         "aliases": [],
         "apiName": "PdsCollection",
         "datasources": [],
-        "description": "A collection record on a Personal Data Store (PDS) that tracks whether the PDS holds records for a given DID.",
+        "description": "A Personal Data Store collection record tracking whether a DID-aware PDS holds any collections or records for this actor.",
         "displayName": "PDS Collection",
         "icon": {
           "color": "#2D72D2",
@@ -1725,6 +2026,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PdsCollection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "checkedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1755,6 +2068,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PdsCollection.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didAware": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DidAware",
+            "rid": "ri.PdsCollection.didAware",
             "status": {
               "type": "active"
             },
@@ -1809,12 +2134,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasRecords": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "HasRecords",
-            "rid": "ri.PdsCollection.hasRecords",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PdsCollection.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1839,6 +2164,18 @@
             },
             "displayName": "RecordCount",
             "rid": "ri.PdsCollection.recordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PdsCollection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1879,7 +2216,7 @@
     "SupersessionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1892,7 +2229,7 @@
           "cardinality": "ONE",
           "displayName": "actorManifest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-supersession.SupersessionRecord",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-has-supersession-record.SupersessionRecord",
           "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
@@ -1901,7 +2238,7 @@
         "aliases": [],
         "apiName": "SupersessionRecord",
         "datasources": [],
-        "description": "A record indicating whether a successor manifest exists that supersedes this actor's manifest.",
+        "description": "A record tracking whether any manifest supersedes this repository's actor identity via :actor/supersedes relationships.",
         "displayName": "Supersession Record",
         "icon": {
           "color": "#2D72D2",
@@ -1911,6 +2248,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupersessionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1971,12 +2320,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasSuccessor": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "HasSuccessor",
-            "rid": "ri.SupersessionRecord.hasSuccessor",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupersessionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupersessionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,24 +2356,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "successorDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SuccessorDid",
-            "rid": "ri.SupersessionRecord.successorDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "supersededDid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SupersededDid",
             "rid": "ri.SupersessionRecord.supersededDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supersedingDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SupersedingDid",
+            "rid": "ri.SupersessionRecord.supersedingDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supersessionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SupersessionCount",
+            "rid": "ri.SupersessionRecord.supersessionCount",
             "status": {
               "type": "active"
             },
@@ -2049,54 +2422,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rareEarthCoverageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "rareEarthCoverageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rare-earth-coverage-to-repository-anchor.ActorManifest",
+          "objectTypeApiName": "ActorManifest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rareEarthCoverageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "rareEarthCoverageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rare-earth-coverage-to-canonical-parent.ActorManifest",
+          "objectTypeApiName": "ActorManifest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRareEarthCoverage",
-    "description": "Ontology for observing rare-earth and critical-metal value chains through actor manifests, DID resolution, and gate-based coverage assessment.",
+    "description": "Ontology for observing the rare-earth and critical-metal value chain through actor manifests, DID resolution, PDS collections, Murakumo gate evaluation, and supersession tracking.",
     "displayName": "Rare Earth Coverage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-rare-earth-coverage-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

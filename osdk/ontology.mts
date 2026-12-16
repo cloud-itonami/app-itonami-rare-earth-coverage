@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-rare-earth-coverage under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objActorManifest = defineObject({
   apiName: "ActorManifest",
   displayName: "Actor Manifest",
   pluralDisplayName: "Actor Manifests",
-  description: "A JSON-LD manifest describing an actor's identity, flows, and risk axes within the rare-earth value chain.",
+  description: "A JSON-LD manifest declaring the identity, flows, and capabilities of a governance actor within the rare-earth coverage domain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,16 @@ export const objActorManifest = defineObject({
     didIdentifier: str(),
     actorCount: int(),
     flowCount: int(),
-    riskAssessmentAxis: str(),
+    manifestDigest: str(),
     lastMeasuredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isExecutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,45 +156,24 @@ export const objDidResolutionRecord = defineObject({
   apiName: "DidResolutionRecord",
   displayName: "DID Resolution Record",
   pluralDisplayName: "DID Resolution Records",
-  description: "A record capturing the result of resolving a Decentralized Identifier, including whether the resolution matches the claimed identity.",
+  description: "A record capturing the outcome of resolving a DID document, including HTTP status, content discrepancies, and A-record presence.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    claimedDid: str(),
     resolvedDid: str(),
-    didMatch: bool(),
     httpStatus: int(),
+    contentMatches: bool(),
+    hasArecord: bool(),
     resolvedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMurakumoGate = defineObject({
-  apiName: "MurakumoGate",
-  displayName: "Murakumo Gate",
-  pluralDisplayName: "Murakumo Gates",
-  description: "A single gate within the Murakumo 12-cell × 7-gate coverage matrix used to assess actor compliance.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cellIndex: int(),
-    gateIndex: int(),
-    gatePass: bool(),
-    gateDescription: str(),
-    lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,7 +183,7 @@ export const objPdsCollection = defineObject({
   apiName: "PdsCollection",
   displayName: "PDS Collection",
   pluralDisplayName: "PDS Collections",
-  description: "A collection record on a Personal Data Store (PDS) that tracks whether the PDS holds records for a given DID.",
+  description: "A Personal Data Store collection record tracking whether a DID-aware PDS holds any collections or records for this actor.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -165,35 +192,43 @@ export const objPdsCollection = defineObject({
     pdsEndpoint: str(),
     collectionCount: int(),
     recordCount: int(),
-    hasRecords: bool(),
+    didAware: bool(),
     checkedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSupersessionRecord = defineObject({
-  apiName: "SupersessionRecord",
-  displayName: "Supersession Record",
-  pluralDisplayName: "Supersession Records",
-  description: "A record indicating whether a successor manifest exists that supersedes this actor's manifest.",
+export const objMurakumoGate = defineObject({
+  apiName: "MurakumoGate",
+  displayName: "Murakumo Gate",
+  pluralDisplayName: "Murakumo Gates",
+  description: "A single gate within the Murakumo 12-cell × 7-gate evaluation matrix, representing one admission criterion for pipeline execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    supersededDid: str(),
-    successorDid: str(),
-    hasSuccessor: bool(),
-    searchedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    cellIndex: int(),
+    gateIndex: int(),
+    gateName: str(),
+    isPassed: bool(),
+    evaluationDigest: str(),
+    evaluatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,20 +238,48 @@ export const objCoveragePipeline = defineObject({
   apiName: "CoveragePipeline",
   displayName: "Coverage Pipeline",
   pluralDisplayName: "Coverage Pipelines",
-  description: "A pipeline definition for computing coverage metrics, including whether it is currently executable.",
+  description: "A pipeline definition for validating and executing rare-earth coverage checks, including its execution mode and validation digest binding.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     pipelineName: str(),
-    isExecutable: bool(),
-    missingDependency: str(),
     lastRunAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSupersessionRecord = defineObject({
+  apiName: "SupersessionRecord",
+  displayName: "Supersession Record",
+  pluralDisplayName: "Supersession Records",
+  description: "A record tracking whether any manifest supersedes this repository's actor identity via :actor/supersedes relationships.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    supersededDid: str(),
+    supersedingDid: str(),
+    supersessionCount: int(),
+    searchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -245,31 +308,8 @@ export const linkActorManifestHasDidResolution = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorManifestHasMurakumoGates = defineLink({
-  apiName: "actorManifestHasMurakumoGates",
-  one: {
-    object: objActorManifest,
-    metadata: {
-      apiName: "murakumoGates",
-      displayName: "murakumoGates",
-      pluralDisplayName: "murakumoGates",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMurakumoGate,
-    metadata: {
-      apiName: "actorManifest",
-      displayName: "actorManifest",
-      pluralDisplayName: "actorManifest",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorManifestHasPdsCollections = defineLink({
-  apiName: "actorManifestHasPdsCollections",
+export const linkActorManifestHasPdsCollection = defineLink({
+  apiName: "actorManifestHasPdsCollection",
   one: {
     object: objActorManifest,
     metadata: {
@@ -291,8 +331,54 @@ export const linkActorManifestHasPdsCollections = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorManifestHasSupersession = defineLink({
-  apiName: "actorManifestHasSupersession",
+export const linkMurakumoGateBelongsToPipeline = defineLink({
+  apiName: "murakumoGateBelongsToPipeline",
+  one: {
+    object: objCoveragePipeline,
+    metadata: {
+      apiName: "gates",
+      displayName: "gates",
+      pluralDisplayName: "gates",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMurakumoGate,
+    metadata: {
+      apiName: "pipeline",
+      displayName: "pipeline",
+      pluralDisplayName: "pipeline",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCoveragePipelineValidatesActorManifest = defineLink({
+  apiName: "coveragePipelineValidatesActorManifest",
+  one: {
+    object: objCoveragePipeline,
+    metadata: {
+      apiName: "validatedManifests",
+      displayName: "validatedManifests",
+      pluralDisplayName: "validatedManifests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objActorManifest,
+    metadata: {
+      apiName: "validatingPipeline",
+      displayName: "validatingPipeline",
+      pluralDisplayName: "validatingPipeline",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkActorManifestHasSupersessionRecord = defineLink({
+  apiName: "actorManifestHasSupersessionRecord",
   one: {
     object: objActorManifest,
     metadata: {
@@ -314,72 +400,57 @@ export const linkActorManifestHasSupersession = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorManifestHasCoveragePipelines = defineLink({
-  apiName: "actorManifestHasCoveragePipelines",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "rareEarthCoverageToRepositoryAnchor",
   one: {
-    object: objActorManifest,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "coveragePipelines",
-      displayName: "coveragePipelines",
-      pluralDisplayName: "coveragePipelines",
+      apiName: "rareEarthCoverageGovernedRecords",
+      displayName: "rareEarthCoverageGovernedRecords",
+      pluralDisplayName: "rareEarthCoverageGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCoveragePipeline,
+    object: objActorManifest,
     metadata: {
-      apiName: "actorManifest",
-      displayName: "actorManifest",
-      pluralDisplayName: "actorManifest",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionVerifyDidResolution = defineCreateObjectAction({
-  objectType: objDidResolutionRecord,
-  apiName: "verify-did-resolution",
-  displayName: "Verify DID Resolution",
-  description: "Re-resolve the claimed DID and update the resolution record with current status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    claimedDid: reqStr(),
-    resolvedDid: reqStr(),
-    didMatch: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "rareEarthCoverageToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "rareEarthCoverageDomainItems",
+      displayName: "rareEarthCoverageDomainItems",
+      pluralDisplayName: "rareEarthCoverageDomainItems",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const actionEvaluateMurakumoGate = defineCreateObjectAction({
-  objectType: objMurakumoGate,
-  apiName: "evaluate-murakumo-gate",
-  displayName: "Evaluate Murakumo Gate",
-  description: "Run the gate evaluation logic and update pass/fail status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cellIndex: reqInt(),
-    gateIndex: reqInt(),
-    gatePass: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+  toMany: {
+    object: objActorManifest,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
   },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCheckPdsCollection = defineCreateObjectAction({
   objectType: objPdsCollection,
   apiName: "check-pds-collection",
   displayName: "Check PDS Collection",
-  description: "Query the PDS endpoint for collections and records associated with the actor's DID.",
+  description: "Query the PDS endpoint for collections and records associated with the actor's DID, updating collectionCount, recordCount, and didAware status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -394,17 +465,36 @@ export const actionCheckPdsCollection = defineCreateObjectAction({
   },
 });
 
+export const actionEvaluateMurakumoGate = defineCreateObjectAction({
+  objectType: objMurakumoGate,
+  apiName: "evaluate-murakumo-gate",
+  displayName: "Evaluate Murakumo Gate",
+  description: "Run the Murakumo gate evaluation for a specific cell and gate index, updating isPassed and evaluationDigest.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cellIndex: reqInt(),
+    gateIndex: reqInt(),
+    gateName: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionSearchSupersession = defineCreateObjectAction({
   objectType: objSupersessionRecord,
   apiName: "search-supersession",
   displayName: "Search Supersession",
-  description: "Search for manifests that declare :actor/supersedes pointing to this actor.",
+  description: "Search for manifests that declare :actor/supersedes pointing to this repository's actor DID, updating supersessionCount.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     supersededDid: reqStr(),
-    successorDid: reqStr(),
-    hasSuccessor: reqBool(),
+    supersedingDid: reqStr(),
+    supersessionCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +507,32 @@ export const actionValidateCoveragePipeline = defineCreateObjectAction({
   objectType: objCoveragePipeline,
   apiName: "validate-coverage-pipeline",
   displayName: "Validate Coverage Pipeline",
-  description: "Check whether the pipeline's dependencies are satisfied and it can execute.",
+  description: "Run the validation phase of a coverage pipeline, computing the validationDigest and updating executionMode and lastRunAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     pipelineName: reqStr(),
-    isExecutable: reqBool(),
-    missingDependency: reqStr(),
+    lastRunAt: reqTs(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyDidResolution = defineCreateObjectAction({
+  objectType: objDidResolutionRecord,
+  apiName: "verify-did-resolution",
+  displayName: "Verify DID Resolution",
+  description: "Resolve the actor's DID document, compare content against the local repository copy, and check for A-record presence.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    resolvedDid: reqStr(),
+    httpStatus: reqInt(),
+    contentMatches: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

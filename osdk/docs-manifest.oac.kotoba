@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-rare-earth-coverage
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.rareearthcoverage.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-rare-earth-coverage")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1879)
+    (:md/sha256 "e1426ab0268a698301a8181720a4884506d686554870b2b302acbb57bbb3ab86"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 12072)
+    (:md/sha256 "e7257835559200239f01ca0070d34057b7ef8c3a7feae43583e1f63e6089785c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-descriptor-with-a-gate-that-does-not-cover-its-payload.md")
+    (:md/role :adr)
+    (:md/bytes 6468)
+    (:md/sha256 "d22268393b1a2416face742147258c612d4a962d5adabe1da964c361c250a4ec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 25387)
+    (:md/sha256 "a581e3197951c2f76d3eac35bf7fb5b3169ab74326e56ff9c7b957c296c8fb50"))
+
+)

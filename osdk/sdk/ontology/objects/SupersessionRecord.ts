@@ -17,15 +17,18 @@ import type {
 
 export namespace SupersessionRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSuccessor'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'searchedAt'
-    | 'successorDid'
     | 'supersededDid'
+    | 'supersedingDid'
+    | 'supersessionCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace SupersessionRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +76,15 @@ export namespace SupersessionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HasSuccessor'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasSuccessor: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace SupersessionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SuccessorDid'
-     */
-    readonly successorDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'SupersededDid'
      */
     readonly supersededDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupersedingDid'
+     */
+    readonly supersedingDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupersessionCount'
+     */
+    readonly supersessionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SupersessionRecord extends $ObjectTypeDefinition {
     strictProps: SupersessionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupersessionRecord';
-    description: "A record indicating whether a successor manifest exists that supersedes this actor's manifest.";
+    description: "A record tracking whether any manifest supersedes this repository's actor identity via :actor/supersedes relationships.";
     displayName: 'Supersession Record';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface SupersessionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       actorManifest: $ObjectMetadata.Link<ActorManifest, false>;
@@ -151,6 +172,12 @@ export interface SupersessionRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +211,15 @@ export interface SupersessionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSuccessor'
+       *   display name: 'OntologyVerificationState'
        */
-      hasSuccessor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface SupersessionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SuccessorDid'
-       */
-      successorDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'SupersededDid'
        */
       supersededDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupersedingDid'
+       */
+      supersedingDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupersessionCount'
+       */
+      supersessionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

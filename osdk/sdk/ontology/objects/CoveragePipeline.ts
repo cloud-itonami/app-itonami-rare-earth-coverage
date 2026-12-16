@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { MurakumoGate } from './MurakumoGate.js';
 import type { ActorManifest } from './ActorManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,23 +18,32 @@ import type {
 
 export namespace CoveragePipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExecutable'
     | 'lastRunAt'
-    | 'missingDependency'
+    | 'ontologyVerificationState'
     | 'pipelineName'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actorManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly gates: MurakumoGate.ObjectSet;
+    readonly validatedManifests: ActorManifest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +77,33 @@ export namespace CoveragePipeline {
     /**
      *   property status: active
      *
-     *   display name: 'IsExecutable'
-     */
-    readonly isExecutable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastRunAt'
      */
     readonly lastRunAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissingDependency'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly missingDependency: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PipelineName'
      */
     readonly pipelineName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +146,7 @@ export interface CoveragePipeline extends $ObjectTypeDefinition {
     strictProps: CoveragePipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoveragePipeline';
-    description: 'A pipeline definition for computing coverage metrics, including whether it is currently executable.';
+    description: 'A pipeline definition for validating and executing rare-earth coverage checks, including its execution mode and validation digest binding.';
     displayName: 'Coverage Pipeline';
     icon: {
       type: 'blueprint';
@@ -139,18 +155,25 @@ export interface CoveragePipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      gates: $ObjectMetadata.Link<MurakumoGate, true>;
+      validatedManifests: $ObjectMetadata.Link<ActorManifest, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +207,33 @@ export interface CoveragePipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExecutable'
-       */
-      isExecutable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastRunAt'
        */
       lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissingDependency'
+       *   display name: 'OntologyVerificationState'
        */
-      missingDependency: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PipelineName'
        */
       pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

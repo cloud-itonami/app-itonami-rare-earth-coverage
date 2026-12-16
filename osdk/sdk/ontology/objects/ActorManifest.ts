@@ -2,10 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DidResolutionRecord } from './DidResolutionRecord.js';
-import type { MurakumoGate } from './MurakumoGate.js';
 import type { PdsCollection } from './PdsCollection.js';
-import type { SupersessionRecord } from './SupersessionRecord.js';
 import type { CoveragePipeline } from './CoveragePipeline.js';
+import type { SupersessionRecord } from './SupersessionRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,6 +23,7 @@ import type {
 export namespace ActorManifest {
   export type PropertyKeys =
     | 'actorCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didIdentifier'
     | 'egressPermitted'
@@ -29,17 +31,21 @@ export namespace ActorManifest {
     | 'executionMode'
     | 'flowCount'
     | 'governanceStatus'
+    | 'isExecutable'
     | 'lastMeasuredAt'
-    | 'riskAssessmentAxis'
+    | 'manifestDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveragePipelines: CoveragePipeline.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly didResolutionRecords: DidResolutionRecord.ObjectSet;
-    readonly murakumoGates: MurakumoGate.ObjectSet;
     readonly pdsCollections: PdsCollection.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly supersessionRecords: SupersessionRecord.ObjectSet;
+    readonly validatingPipeline: $SingleLinkAccessor<CoveragePipeline>;
   }
 
   export interface Props {
@@ -49,6 +55,12 @@ export namespace ActorManifest {
      *   display name: 'ActorCount'
      */
     readonly actorCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,15 +106,33 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
+     *   display name: 'IsExecutable'
+     */
+    readonly isExecutable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastMeasuredAt'
      */
     readonly lastMeasuredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskAssessmentAxis'
+     *   display name: 'ManifestDigest'
      */
-    readonly riskAssessmentAxis: $PropType['string'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +175,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     strictProps: ActorManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorManifest';
-    description: "A JSON-LD manifest describing an actor's identity, flows, and risk axes within the rare-earth value chain.";
+    description: 'A JSON-LD manifest declaring the identity, flows, and capabilities of a governance actor within the rare-earth coverage domain.';
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -154,17 +184,18 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveragePipelines: $ObjectMetadata.Link<CoveragePipeline, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       didResolutionRecords: $ObjectMetadata.Link<DidResolutionRecord, true>;
-      murakumoGates: $ObjectMetadata.Link<MurakumoGate, true>;
       pdsCollections: $ObjectMetadata.Link<PdsCollection, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       supersessionRecords: $ObjectMetadata.Link<SupersessionRecord, true>;
+      validatingPipeline: $ObjectMetadata.Link<CoveragePipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -176,6 +207,12 @@ export interface ActorManifest extends $ObjectTypeDefinition {
        *   display name: 'ActorCount'
        */
       actorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,15 +258,33 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsExecutable'
+       */
+      isExecutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastMeasuredAt'
        */
       lastMeasuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskAssessmentAxis'
+       *   display name: 'ManifestDigest'
        */
-      riskAssessmentAxis: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

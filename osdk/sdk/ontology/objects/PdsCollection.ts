@@ -17,16 +17,19 @@ import type {
 
 export namespace PdsCollection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkedAt'
     | 'collectionCount'
     | 'createdAt'
+    | 'didAware'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasRecords'
+    | 'ontologyVerificationState'
     | 'pdsEndpoint'
     | 'recordCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +38,12 @@ export namespace PdsCollection {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +62,12 @@ export namespace PdsCollection {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DidAware'
+     */
+    readonly didAware: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +95,9 @@ export namespace PdsCollection {
     /**
      *   property status: active
      *
-     *   display name: 'HasRecords'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasRecords: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +110,12 @@ export namespace PdsCollection {
      *   display name: 'RecordCount'
      */
     readonly recordCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface PdsCollection extends $ObjectTypeDefinition {
     strictProps: PdsCollection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PdsCollection';
-    description: 'A collection record on a Personal Data Store (PDS) that tracks whether the PDS holds records for a given DID.';
+    description: 'A Personal Data Store collection record tracking whether a DID-aware PDS holds any collections or records for this actor.';
     displayName: 'PDS Collection';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface PdsCollection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       actorManifest: $ObjectMetadata.Link<ActorManifest, false>;
@@ -158,6 +179,12 @@ export interface PdsCollection extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +203,12 @@ export interface PdsCollection extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DidAware'
+       */
+      didAware: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +236,9 @@ export interface PdsCollection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasRecords'
+       *   display name: 'OntologyVerificationState'
        */
-      hasRecords: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +251,12 @@ export interface PdsCollection extends $ObjectTypeDefinition {
        *   display name: 'RecordCount'
        */
       recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
